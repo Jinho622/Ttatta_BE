@@ -44,7 +44,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             "/users/verificate/kakao",
             "/users/admin/**",
             "/admin/login",
-            "/loginProc"
+            "/loginProc",
+            "/readyz"
 //            "/refresh", "/",
 //            "/index.html"
     };
