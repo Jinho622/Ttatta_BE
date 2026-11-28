@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/application.yml)",
+      "Edit(**/application.yml)",
+      "Read(**/application-*.yml)",
+      "Edit(**/application-*.yml)",
+
+      "Bash(*application*.yml*)",
+      "Bash(*application*.yaml*)",
+      "Bash(*application*.properties*)",
+
+      "PowerShell(*application*.yml*)",
+      "PowerShell(*application*.yaml*)",
+      "PowerShell(*application*.properties*)"
+    ]
+  }
+}
