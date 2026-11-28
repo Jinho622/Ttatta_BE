@@ -98,6 +98,9 @@ dependencies {
 
     // 위도 경도 암호화
     implementation("software.amazon.awssdk:kms:2.25.+")
+
+	// Actuator(blue-green 무중단 배포 중 새 컨테이너 상태 확인)
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 }
 
 tasks.named('test') {
