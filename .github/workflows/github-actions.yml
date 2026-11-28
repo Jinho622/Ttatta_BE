@@ -116,10 +116,17 @@ jobs:
           echo "current=${CURRENT_PORT:-none} → deploy ttatta-$TARGET:$TARGET_PORT"
 
           # 2) 새 컨테이너 기동 (같은 색의 잔여 컨테이너가 있으면 정리), 외부 노출 없이 127.0.0.1에만 바인딩
+          #    로그는 awslogs 드라이버로 CloudWatch Logs(/ttatta/app)에 전송 (EC2 IAM 역할에 logs 권한 필요)
           docker pull $IMAGE
           docker rm -f ttatta-$TARGET 2>/dev/null || true
           docker run -d --name ttatta-$TARGET --restart unless-stopped \
-            -p 127.0.0.1:$TARGET_PORT:8080 -e TZ=Asia/Seoul $IMAGE
+            -p 127.0.0.1:$TARGET_PORT:8080 -e TZ=Asia/Seoul \
+            --log-driver=awslogs \
+            --log-opt awslogs-region=ap-northeast-2 \
+            --log-opt awslogs-group=/ttatta/app \
+            --log-opt awslogs-stream=ttatta-$TARGET \
+            --log-opt awslogs-create-group=true \
+            $IMAGE
 
           # 3) readiness 확인 (3초 × 40회 = 최대 120초)
           READY=""
